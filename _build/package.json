@@ -1,0 +1,16 @@
+{
+  "name": "moohiit-profile-build",
+  "private": true,
+  "description": "Generates the animated SVGs, README, preview and ZIP for github.com/moohiit/moohiit",
+  "scripts": {
+    "build": "node build.js",
+    "verify": "python3 -I verify.py",
+    "frames": "node realtime.js && python3 -I sheet.py 0.78"
+  },
+  "dependencies": {
+    "simple-icons": "^15.0.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  }
+}
