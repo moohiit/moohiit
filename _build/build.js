@@ -9,9 +9,11 @@ const here = d => fs.existsSync(path.join(__dirname, d)) ? path.join(__dirname, 
 for (const l of ['OFL-Syne.txt', 'OFL-JetBrainsMono.txt']) fs.copyFileSync(path.join(here('fonts'), l), path.join(A, 'licenses', l));
 fs.copyFileSync(path.join(here('legacy-icons'), 'LICENSE.md'), path.join(A, 'licenses', 'simple-icons-CC0.md'));
 
-const V = '?v=1';
+const V = '?v=2';
 const soc = cfg.socials.map(s => `[${s.name}](${s.url})`).concat(cfg.extraLinks.map(s => `[${s.name}](${s.url})`)).join(' · ');
-const rows = cfg.projects.map(p => `| **${p.name}** | ${p.desc} | ${p.stack} | ${p.live ? `[Live](${p.live}) · ` : ''}[Code](${p.code}) |`).join('\n');
+const links = p => [p.live && `[${p.liveLabel || 'Live'}](${p.live})`, p.code && `[Code](${p.code})`].filter(Boolean).join(' · ');
+const rows = cfg.projects.map(p => `| **${p.name}**${p.tag ? `<br><sub>${p.tag}</sub>` : ''} | ${p.desc} | ${p.stack} | ${links(p)} |`).join('\n');
+const posts = (cfg.writing || []).map(w => `- [${w.title}](${w.url}) · ${w.date}`).join('\n');
 const readme = `<!-- Profile README for github.com/${cfg.username}. Built from the GitHub Profile Playbook; animated SVGs are self-contained (CSS + SMIL, no scripts, no network). -->
 
 ![Intro: ${cfg.name}, ${cfg.role} at ${cfg.company}](./assets/hero.svg${V})
@@ -33,7 +35,13 @@ ${soc}
 | Project | What it is | Stack | Links |
 |---|---|---|---|
 ${rows}
+${posts ? `
+### Writing
 
+${posts}
+
+More on [dev.to/${cfg.username}](https://dev.to/${cfg.username}).
+` : ''}
 <sub>Stats in the ID card come from the GitHub API, checked ${cfg.stats.checked}. Type: <a href="./assets/licenses/OFL-Syne.txt">Syne</a> and <a href="./assets/licenses/OFL-JetBrainsMono.txt">JetBrains Mono</a> (SIL OFL 1.1). Brand marks: <a href="https://simpleicons.org">Simple Icons</a> (CC0).</sub>
 `;
 fs.writeFileSync(path.join(OUT, 'README.md'), readme);
@@ -50,7 +58,7 @@ fs.writeFileSync(path.join(OUT, 'preview.html'), preview);
 
 const sources = `# Asset sources
 
-- **Portrait images** — \`input/id.png\` and \`input/right_pointing.png\` if present; otherwise the GitHub avatar of @${cfg.username} with its solid backdrop keyed out (\`input/_avatar_cutout.png\`), embedded as base64 PNG.
+- **Portrait images** — \`input/id.png\` and \`input/right_pointing.png\` if present; otherwise a background-removed photo of ${cfg.name} (\`input/_avatar_cutout.png\`), embedded as base64 PNG.
 - **Fonts** — Syne (variable, wght 400-800) and JetBrains Mono (variable), Latin subset, downloaded from Google Fonts; SIL Open Font License 1.1, copies in \`assets/licenses/\`. Embedded as base64 WOFF2 in each SVG.
 - **Brand icons** — Simple Icons (npm \`simple-icons\`, CC0 1.0). LinkedIn and AWS marks are no longer shipped by Simple Icons; both were taken from simple-icons@9.21.0 (CC0 1.0, \`assets/licenses/simple-icons-CC0.md\`). Generic glyphs (globe, pin, briefcase, star, users, repo, calendar) were drawn for this build.
 - **Stats** — GitHub REST API (\`/users/${cfg.username}\`, \`/users/${cfg.username}/repos\`) on ${cfg.stats.checked}.

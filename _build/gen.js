@@ -48,7 +48,7 @@ function hero() {
     <use href="#${p}por" x="${por.custom ? 570 : 580}" y="${por.custom ? 84 : 104}"/>
   </g>
   <rect x="596" y="36" width="268" height="368" rx="26" fill="none" stroke="url(#${p}hair)"/>
-  <g transform="translate(612 54)"><rect width="110" height="24" rx="12" fill="${C.navy}" stroke="${C.line}"/><circle cx="14" cy="12" r="4" fill="#38d39f"><animate attributeName="opacity" values="1;.35;1" dur="2s" begin="0s" repeatCount="indefinite"/></circle><text class="${p}m" x="26" y="16" font-size="10.5" fill="${C.text}">open to work</text></g>
+  <g transform="translate(612 54)"><rect width="${Math.round((cfg.statusChip || 'open to work').length * 6.4 + 36)}" height="24" rx="12" fill="${C.navy}" stroke="${C.line}"/><circle cx="14" cy="12" r="4" fill="#38d39f"><animate attributeName="opacity" values="1;.35;1" dur="2s" begin="0s" repeatCount="indefinite"/></circle><text class="${p}m" x="26" y="16" font-size="10.5" fill="${C.text}">${esc(cfg.statusChip || 'open to work')}</text></g>
 </g>
 <!-- typed greeting -->
 <g clip-path="url(#${p}clType)"><text class="${p}m" x="56" y="80" font-size="16" fill="${C.muted}"><tspan fill="${C.blue}">&gt;</tspan> ${esc(cfg.greeting)}</text></g>
@@ -177,8 +177,8 @@ function stack() {
 <g class="${p}fade">
   <text class="${p}m" x="40" y="54" font-size="11" fill="${C.blue}" letter-spacing="2">TOOLS I REACH FOR</text>
   <text class="${p}d ${p}t" x="40" y="88" font-size="30">The stack</text>
-  <text class="${p}m ${p}mu" x="860" y="54" font-size="10.5" text-anchor="end">3 ORBITS · 15 TOOLS</text>
-  <text class="${p}m ${p}mu" x="860" y="72" font-size="10.5" text-anchor="end">node · mongo · react at the core</text>
+  <text class="${p}m ${p}mu" x="860" y="54" font-size="10.5" text-anchor="end">${cfg.orbits.length} ORBITS · ${cfg.orbits.flat().length} TOOLS</text>
+  <text class="${p}m ${p}mu" x="860" y="72" font-size="10.5" text-anchor="end">${esc(cfg.stackTagline || 'node · mongo · react at the core')}</text>
 </g>
 <circle cx="${cx}" cy="${cy}" r="52" fill="url(#${p}glowb)" class="${p}core"/>
 <circle cx="${cx}" cy="${cy}" r="27" fill="${C.card}" stroke="url(#${p}hair)"/>

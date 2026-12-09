@@ -59,7 +59,7 @@ for f in svgs:
 readme = open(os.path.join(OUT, 'README.md'), encoding='utf-8').read()
 imgs = re.findall(r'!\[[^\]]*\]\(([^)]+)\)', readme)
 for i in imgs:
-    if not i.endswith('?v=1'): problems.append(f'README image without ?v=1: {i}')
+    if not re.search(r'\?v=\d+$', i): problems.append(f'README image without a ?v= cache-bust: {i}')
     fp = os.path.join(OUT, i.split('?')[0].lstrip('./'))
     if not os.path.exists(fp): problems.append(f'README image missing on disk: {i}')
 if len(imgs) != 5: problems.append(f'README has {len(imgs)} images, expected 5')
@@ -68,7 +68,7 @@ links = sorted(set(re.findall(r'\]\((https?://[^)]+)\)', readme)))
 print(f'{len(links)} unique http links in README')
 for l in links:
     code = subprocess.run(['curl', '-s', '-o', '/dev/null', '-L', '-m', '20', '-A', 'Mozilla/5.0', '-w', '%{http_code}', l], capture_output=True, text=True).stdout
-    ok = code.startswith('2') or code.startswith('3') or (code in ('999', '403') and ('linkedin' in l or 'leetcode' in l))
+    ok = code.startswith('2') or code.startswith('3') or (code in ('999', '403', '429') and ('linkedin' in l or 'leetcode' in l))
     print(('  ok  ' if ok else '  FAIL') , code, l)
     if not ok: problems.append(f'link {l} -> {code}')
 

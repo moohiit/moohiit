@@ -36,7 +36,7 @@ Also needed: Node 18+, Python 3 with Pillow (`pip install pillow`), Google Chrom
    image mean there is no real alpha; run it through a background remover and export PNG.
 3. Copy them to `_build/input/id.png` and `_build/input/right_pointing.png`. The names must
    match exactly. While they are missing, the build falls back to
-   `input/_avatar_cutout.png` (the GitHub avatar with its backdrop keyed out).
+   `input/_avatar_cutout.png` (a background-removed photo, square, bottom edge faded).
 4. Continue with step 3 (build and publish).
 
 ## 2. Changing text, links, projects or numbers
@@ -49,14 +49,17 @@ All of it is in `config.js`:
 | `role`, `company`, `location`, `pitch` | Hero row, ID card, carousel footer |
 | `roles` | The four cycling titles under the name (keep to 4) |
 | `greeting` | The typed line above the name |
+| `statusChip` | Pill on the hero portrait card (keep under ~24 characters) |
 | `capabilities` | Four rows on the left of the about section (icon = Simple Icons slug) |
 | `interests` | The three carousel slides (kicker, title, text) |
 | `stackGroups` | Chips under the orbits, three columns |
 | `orbits` | Which icons ride the inner / middle / outer orbit |
+| `stackTagline` | Small line under the tool count in the stack header |
 | `stats` | ID dashboard numbers and the `checked` date printed on the card |
 | `socials` | The six cards in the connect section and the link line in the README |
 | `extraLinks` | Extra text links in the README only |
-| `projects` | The README projects table |
+| `writing` | The README "Writing" list (dev.to posts, newest first) |
+| `projects` | The README projects table (`tag`, `liveLabel` and `code` are optional) |
 | `colors` | Palette (navy, blue, crimson, text) |
 
 Rules of thumb:
