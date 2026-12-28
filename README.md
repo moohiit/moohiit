@@ -25,7 +25,6 @@
 | **ShopEase** | MERN e-commerce with buyer / seller / admin roles, Razorpay payments, Redux state and an admin dashboard. | React · Node.js · MongoDB · Razorpay | [Live](https://shopease.mohitpatel.org/) · [Code](https://github.com/moohiit/e-com-shop) |
 | **SastaGram** | Social platform with real-time chat, posts, likes, comments, follows and notifications over Socket.io. | MERN · Socket.io · Tailwind | [Live](https://sastagram.mohitpatel.org/) · [Code](https://github.com/moohiit/sastagram) |
 | **PrivateChat** | End-to-end encrypted chat with a zero-knowledge server. Next.js, PartyKit (Cloudflare Durable Objects) and Turso. | Next.js · PartyKit · Turso | [Code](https://github.com/moohiit/PrivateChat) |
-| **PrepAI** | AI interview prep: role-specific questions with real-time feedback and voice responses. | Next.js · Firebase | [Live](https://ai-interview-prep-mohit.vercel.app/) · [Code](https://github.com/moohiit/ai-interview-prep) |
 
 ### Writing
 

@@ -75,7 +75,6 @@ module.exports = {
     { name: 'ShopEase', desc: 'MERN e-commerce with buyer / seller / admin roles, Razorpay payments, Redux state and an admin dashboard.', live: 'https://shopease.mohitpatel.org/', code: 'https://github.com/moohiit/e-com-shop', stack: 'React · Node.js · MongoDB · Razorpay' },
     { name: 'SastaGram', desc: 'Social platform with real-time chat, posts, likes, comments, follows and notifications over Socket.io.', live: 'https://sastagram.mohitpatel.org/', code: 'https://github.com/moohiit/sastagram', stack: 'MERN · Socket.io · Tailwind' },
     { name: 'PrivateChat', desc: 'End-to-end encrypted chat with a zero-knowledge server. Next.js, PartyKit (Cloudflare Durable Objects) and Turso.', live: '', code: 'https://github.com/moohiit/PrivateChat', stack: 'Next.js · PartyKit · Turso' },
-    { name: 'PrepAI', desc: 'AI interview prep: role-specific questions with real-time feedback and voice responses.', live: 'https://ai-interview-prep-mohit.vercel.app/', code: 'https://github.com/moohiit/ai-interview-prep', stack: 'Next.js · Firebase' },
   ],
   colors: { navy: '#070b16', navy2: '#0c1324', card: '#0e1628', blue: '#247bff', crimson: '#ff354f', text: '#f3f5fa', muted: '#9aa6bf', line: '#1c2740' },
 };
