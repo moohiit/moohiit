@@ -19,8 +19,8 @@ module.exports = {
   ],
   // Interests shown in the 3-slide carousel (swap in personal hobbies if you like)
   interests: [
-    { kicker: 'OFF THE CLOCK / 01', title: 'Writing on dev.to', text: 'Three posts so far: signed webhooks, the Gemini free tier, and live status checks with no backend.' },
-    { kicker: 'OFF THE CLOCK / 02', title: 'GenAI side projects', text: 'A seven-module AI Playground on Gemini, plus Splitzy, an AI expense app live on Google Play.' },
+    { kicker: 'OFF THE CLOCK / 01', title: 'Writing on dev.to', text: 'Notes from building things: signed webhooks, the Gemini free tier, status checks with no backend.' },
+    { kicker: 'OFF THE CLOCK / 02', title: 'Side projects, live', text: 'A ten-tool AI Playground, Splitzy on Google Play, and PrivateChat, encrypted end to end.' },
     { kicker: 'OFF THE CLOCK / 03', title: 'Self-hosting & DSA', text: 'Running my own Ubuntu boxes behind Nginx and PM2, and grinding problems on LeetCode.' },
   ],
   stackGroups: [
@@ -35,6 +35,7 @@ module.exports = {
     ['Nextdotjs','Githubactions','Expo','Nginx','Sentry','Googlegemini'],
   ],
   stackTagline: 'node · fastify · postgres at the core',
+  // Fallback only: the live workflow (live.js) replaces these with fresh GitHub API numbers.
   // Verified via GitHub REST API (users/moohiit, users/moohiit/repos) on 9 Dec 2026
   stats: {
     checked: '9 Dec 2026',
@@ -70,11 +71,19 @@ module.exports = {
   projects: [
     { name: 'Fluxus Forge Lending Cloud', tag: 'Work · lead engineer', desc: "Multi-tenant, white-label lending platform for NBFCs and fintechs: LOS, LMS, collections and lender CRM from one codebase, with per-tenant domains and databases. In active development.", live: 'https://fluxusforge.in', liveLabel: 'Site', code: '', stack: 'TypeScript · Fastify 5 · PostgreSQL · Cloudflare Workers' },
     { name: 'Quikkred Collect', tag: 'Work · backend', desc: 'Field-collections platform: KYC-verified partners pick nearby overdue cases, visit, collect and earn per visit. Lenders plug in through a signed API with webhook replay and idempotent batches. 10K+ installs, 4.6★ on Google Play.', live: 'https://play.google.com/store/apps/details?id=com.quikkred.collect', liveLabel: 'Google Play', code: '', stack: 'Fastify · MongoDB · React Native (Expo)' },
-    { name: 'AI Playground', desc: 'Seven GenAI modules in one Next.js 15 app: resume/JD matcher, NL-to-SQL sandbox, AI expense tracker, PDF chat with page citations, YouTube Q&A, streaming generator, repo explainer. Gemini 2.5 + MongoDB Atlas Vector Search.', live: 'https://aiplayground.mohitpatel.org', code: 'https://github.com/moohiit/ai-playground', stack: 'Next.js 15 · Gemini · MongoDB Atlas' },
-    { name: 'Splitzy', desc: 'Expo React Native companion for the expense tracker: Gemini Vision receipt scanning, group splits, spending coach, savings goals. Live on Google Play.', live: 'https://play.google.com/store/apps/details?id=com.moohiit.expensetracker', code: 'https://github.com/moohiit/ai-playground', stack: 'React Native · Expo Router · Gemini Vision' },
-    { name: 'ShopEase', desc: 'MERN e-commerce with buyer / seller / admin roles, Razorpay payments, Redux state and an admin dashboard.', live: 'https://shopease.mohitpatel.org/', code: 'https://github.com/moohiit/e-com-shop', stack: 'React · Node.js · MongoDB · Razorpay' },
-    { name: 'SastaGram', desc: 'Social platform with real-time chat, posts, likes, comments, follows and notifications over Socket.io.', live: 'https://sastagram.mohitpatel.org/', code: 'https://github.com/moohiit/sastagram', stack: 'MERN · Socket.io · Tailwind' },
-    { name: 'PrivateChat', desc: 'End-to-end encrypted chat with a zero-knowledge server. Next.js, PartyKit (Cloudflare Durable Objects) and Turso.', live: '', code: 'https://github.com/moohiit/PrivateChat', stack: 'Next.js · PartyKit · Turso' },
+    { name: 'AI Playground', repo: 'ai-playground', desc: 'Ten GenAI tools in one Next.js app: PDF chat with page citations, NL-to-SQL, resume/JD matcher, YouTube Q&A, repo explainer, scraping agent, voice assistant, eval harness, content generator and an AI expense tracker. One-click demo account; 3D home page.', live: 'https://aiplayground.mohitpatel.org', code: 'https://github.com/moohiit/ai-playground', stack: 'Next.js 14 · Gemini · MongoDB Atlas Vector Search' },
+    { name: 'PrivateChat', repo: 'PrivateChat', desc: 'One-to-one chat encrypted in the browser with Web Crypto, so the servers relay and store only ciphertext. Safety numbers and pinned keys catch a swapped key. A demo page runs two people side by side, no account needed.', live: 'https://chat.mohitpatel.org/demo', liveLabel: 'Demo', code: 'https://github.com/moohiit/PrivateChat', stack: 'Next.js 16 · Cloudflare Durable Objects · R2 · Turso' },
+    { name: 'Splitzy', repo: 'ai-playground', desc: 'The AI Playground expense tracker as an Android app: scan a receipt, add an expense by voice, split group bills five ways with guests, settle up, and ask a coach about your own spending. Live on Google Play.', live: 'https://play.google.com/store/apps/details?id=com.moohiit.expensetracker', liveLabel: 'Google Play', code: 'https://github.com/moohiit/ai-playground', stack: 'React Native · Expo SDK 58 · Gemini Vision' },
+    { name: 'ShopEase', repo: 'e-com-shop', desc: 'Multi-vendor MERN marketplace: storefront, seller and admin panels, Razorpay (test mode) and cash-on-delivery checkout, returns, reviews and buyer–seller chat. One-click shopper, seller and admin demos.', live: 'https://shopease.mohitpatel.org/', code: 'https://github.com/moohiit/e-com-shop', stack: 'React · Node.js · MongoDB · Razorpay' },
+    { name: 'SastaGram', repo: 'sastagram', desc: 'Instagram-style social app: photo and video posts, stories, polls, private accounts and real-time one-to-one and group chat. One-click demo account.', live: 'https://sastagram.mohitpatel.org/', code: 'https://github.com/moohiit/sastagram', stack: 'MERN · Socket.io · Cloudinary' },
+  ],
+  // Sites checked by the live workflow (status card). host: Render sites sleep when idle.
+  liveSites: [
+    { name: 'Portfolio', url: 'https://mohitpatel.org' },
+    { name: 'AI Playground', url: 'https://aiplayground.mohitpatel.org' },
+    { name: 'PrivateChat', url: 'https://chat.mohitpatel.org' },
+    { name: 'ShopEase', url: 'https://shopease.mohitpatel.org', sleeps: true },
+    { name: 'SastaGram', url: 'https://sastagram.mohitpatel.org', sleeps: true },
   ],
   colors: { navy: '#070b16', navy2: '#0c1324', card: '#0e1628', blue: '#247bff', crimson: '#ff354f', text: '#f3f5fa', muted: '#9aa6bf', line: '#1c2740' },
 };

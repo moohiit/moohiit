@@ -67,17 +67,18 @@
   <text class="am" x="532" y="92" font-size="11" fill="#ff354f" letter-spacing="1.5">OFF THE CLOCK / 01</text>
   <text class="ad at" x="532" y="124" font-size="24">Writing on</text>
 <text class="ad at" x="532" y="152" font-size="24">dev.to</text>
-  <text class="am amu" x="532" y="186" font-size="12.5">Three posts so far: signed webhooks, the</text>
-<text class="am amu" x="532" y="206" font-size="12.5">Gemini free tier, and live status checks</text>
-<text class="am amu" x="532" y="226" font-size="12.5">with no backend.</text>
+  <text class="am amu" x="532" y="186" font-size="12.5">Notes from building things: signed</text>
+<text class="am amu" x="532" y="206" font-size="12.5">webhooks, the Gemini free tier, status</text>
+<text class="am amu" x="532" y="226" font-size="12.5">checks with no backend.</text>
 </g>
 <g class="aslide as1" style="animation-delay:4s" opacity="0">
   <text class="am" x="532" y="92" font-size="11" fill="#ff354f" letter-spacing="1.5">OFF THE CLOCK / 02</text>
-  <text class="ad at" x="532" y="124" font-size="24">GenAI side</text>
-<text class="ad at" x="532" y="152" font-size="24">projects</text>
-  <text class="am amu" x="532" y="186" font-size="12.5">A seven-module AI Playground on Gemini,</text>
-<text class="am amu" x="532" y="206" font-size="12.5">plus Splitzy, an AI expense app live on</text>
-<text class="am amu" x="532" y="226" font-size="12.5">Google Play.</text>
+  <text class="ad at" x="532" y="124" font-size="24">Side</text>
+<text class="ad at" x="532" y="152" font-size="24">projects,</text>
+<text class="ad at" x="532" y="180" font-size="24">live</text>
+  <text class="am amu" x="532" y="186" font-size="12.5">A ten-tool AI Playground, Splitzy on</text>
+<text class="am amu" x="532" y="206" font-size="12.5">Google Play, and PrivateChat, encrypted</text>
+<text class="am amu" x="532" y="226" font-size="12.5">end to end.</text>
 </g>
 <g class="aslide as2" style="animation-delay:8s" opacity="0">
   <text class="am" x="532" y="92" font-size="11" fill="#ff354f" letter-spacing="1.5">OFF THE CLOCK / 03</text>

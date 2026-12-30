@@ -11,6 +11,8 @@ _build/
   gen.js, lib.js     <- SVG layout code (only touch for design changes)
   verify.py          <- static checks + headless renders
   realtime.js        <- real-time frame captures (cycling animations)
+  live.js, livegen.js <- live data + the ID card and live card (run by the workflow)
+  out-live/          <- live.js output (ignored by git; published to the `output` branch)
   preview.html       <- open in a browser to see all five sections
   out/               <- build output (ignored by git)
   renders/           <- verification screenshots (ignored by git)
@@ -124,3 +126,23 @@ for everyone else.
 Fonts Syne and JetBrains Mono are SIL OFL 1.1 (copies in `assets/licenses/`). Icons are
 Simple Icons (CC0); LinkedIn and AWS marks come from simple-icons@9.21.0. Full list in
 `ASSET-SOURCES.md`.
+
+## Live sections
+
+Four parts of the README are not built here by hand but refreshed every 3 hours by
+`.github/workflows/live.yml` (also on every push that touches `_build/`, and from the
+Actions tab with "Run workflow"):
+
+| Part | Source | Where it is published |
+|---|---|---|
+| ID card (`id-dashboard.svg`) | GitHub REST + GraphQL API: repos, stars, followers, contributions in the last year, languages, recently pushed repos | `output` branch |
+| Live card (`live.svg`) | Each site in `liveSites` (config.js) is fetched, with a 90 s timeout so sleeping Render sites can wake; latest commits authored by me in my public repos | `output` branch |
+| Contribution graph (`github-snake*.svg`) | Platane/snk | `output` branch |
+| Writing list | dev.to API | the README on main (a commit only when the list changes) |
+
+The `output` branch is a single commit that the workflow force-pushes each run, so main's
+history only changes when the Writing list does. The badges in the README (followers,
+stars, last commit per project) are drawn by shields.io on every view.
+
+To try it locally: `GITHUB_TOKEN=$(gh auth token) node live.js` writes `out-live/`;
+`node build.js` then uses its Writing list, and `out/preview.html` shows the live cards too.

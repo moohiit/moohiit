@@ -1,6 +1,7 @@
 const cfg = require('./config.js');
 const { icon, iconSvg, esc, portraitData, frame, baseCss, svgDoc, card, C } = require('./lib.js');
 const W = 900;
+const LANG_COLORS = { TypeScript: '#3178C6', JavaScript: '#F7DF1E', HTML: '#E34C26', CSS: '#663399', PHP: '#4F5D95', Python: '#3572A5', Java: '#B07219', Jupyter: '#DA5B0B', Shell: '#89E051' };
 
 function wrap(text, max) {
   const words = text.split(' '); const lines = []; let cur = '';
@@ -212,7 +213,9 @@ function idDashboard() {
     { icon: 'repo', v: String(s.publicRepos), l: 'public repos' },
     { icon: 'star', v: String(s.stars), l: 'stars earned' },
     { icon: 'users', v: String(s.followers), l: 'followers' },
-    { icon: 'calendar', v: s.memberSince, l: 'on GitHub since' },
+    s.contributions != null
+      ? { icon: 'calendar', v: String(s.contributions), l: 'contributions · 1y' }
+      : { icon: 'calendar', v: s.memberSince, l: 'on GitHub since' },
   ].map((t, i) => {
     const x = 452 + (i % 2) * 212, y = 104 + Math.floor(i / 2) * 96;
     return `<g class="${p}fade" style="animation-delay:${0.4 + i * 0.12}s">${card(x, y, 198, 82, p)}
@@ -222,7 +225,7 @@ function idDashboard() {
   }).join('\n');
   const repos = s.repos.map((r, i) => {
     const y = 338 + i * 30;
-    return `<g class="${p}fade" style="animation-delay:${0.9 + i * 0.1}s"><circle cx="462" cy="${y - 4}" r="3.5" fill="${r.lang === 'TypeScript' ? '#3178C6' : '#F7DF1E'}"/><text class="${p}m" x="476" y="${y}" font-size="12.5" fill="${C.text}">${esc(cfg.username)}/<tspan fill="${C.blue}">${esc(r.name)}</tspan></text><text class="${p}m ${p}mu" x="846" y="${y}" font-size="11" text-anchor="end">${esc(r.lang)} · pushed ${esc(r.pushed)}</text></g>`;
+    return `<g class="${p}fade" style="animation-delay:${0.9 + i * 0.1}s"><circle cx="462" cy="${y - 4}" r="3.5" fill="${LANG_COLORS[r.lang] || C.muted}"/><text class="${p}m" x="476" y="${y}" font-size="12.5" fill="${C.text}">${esc(cfg.username)}/<tspan fill="${C.blue}">${esc(r.name)}</tspan></text><text class="${p}m ${p}mu" x="846" y="${y}" font-size="11" text-anchor="end">${esc(r.lang)} · pushed ${esc(r.pushed)}</text></g>`;
   }).join('\n');
   const maxL = s.languages[0][1];
   const langs = s.languages.map(([n, v], i) => {
@@ -273,14 +276,14 @@ function idDashboard() {
 <g class="${p}fade">
   <text class="${p}m" x="452" y="48" font-size="11" fill="${C.blue}" letter-spacing="2">DASHBOARD</text>
   <text class="${p}d ${p}t" x="452" y="82" font-size="24">By the numbers</text>
-  <text class="${p}m ${p}mu" x="846" y="48" font-size="10" text-anchor="end">VERIFIED · GITHUB API · ${esc(s.checked.toUpperCase())}</text>
+  <text class="${p}m ${p}mu" x="846" y="48" font-size="10" text-anchor="end">${s.live ? 'LIVE' : 'VERIFIED'} · GITHUB API · ${esc(s.checked.toUpperCase())}</text>
 </g>
 ${tiles}
 <g class="${p}fade" style="animation-delay:.8s"><text class="${p}m" x="452" y="312" font-size="10.5" fill="${C.muted}" letter-spacing="2">RECENTLY PUSHED</text><line x1="452" y1="320" x2="846" y2="320" stroke="${C.line}"/></g>
 ${repos}
 <g class="${p}fade" style="animation-delay:1.1s"><text class="${p}m" x="452" y="436" font-size="10.5" fill="${C.muted}" letter-spacing="2">LANGUAGE MIX · ${s.originalRepos} ORIGINAL REPOS</text><line x1="452" y1="444" x2="846" y2="444" stroke="${C.line}"/></g>
 ${langs}
-<text class="${p}m" x="452" y="572" font-size="9.5" fill="${C.muted}" opacity="0.75">Counts from api.github.com on ${esc(s.checked)}; forks excluded from language mix.</text>`;
+<text class="${p}m" x="452" y="572" font-size="9.5" fill="${C.muted}" opacity="0.75">${s.live ? 'Live: api.github.com via GitHub Actions, every 3 hours. Forks excluded.' : `Counts from api.github.com on ${esc(s.checked)}; forks excluded from language mix.`}</text>`;
   return svgDoc(p, W, H, css, body, `${cfg.name}: ID card and verified GitHub stats`);
 }
 

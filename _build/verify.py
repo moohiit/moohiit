@@ -14,9 +14,11 @@ def shot(url, png, w, h, t_ms):
     return os.path.exists(png)
 
 problems = []
-svgs = sorted(f for f in os.listdir(A) if f.endswith('.svg'))
-for f in svgs:
-    p = os.path.join(A, f); s = open(p, encoding='utf-8').read()
+LIVE = os.path.join(HERE, 'out-live')
+svgs = sorted((A, f) for f in os.listdir(A) if f.endswith('.svg'))
+if os.path.isdir(LIVE): svgs += sorted((LIVE, f) for f in os.listdir(LIVE) if f.endswith('.svg') and not f.startswith('github-snake'))
+for d, f in svgs:
+    p = os.path.join(d, f); s = open(p, encoding='utf-8').read()
     # 1. well-formed XML
     try: root = ET.fromstring(s)
     except ET.ParseError as e: problems.append(f'{f}: XML parse error {e}'); continue
@@ -58,12 +60,15 @@ for f in svgs:
 # 7. README checks
 readme = open(os.path.join(OUT, 'README.md'), encoding='utf-8').read()
 imgs = re.findall(r'!\[[^\]]*\]\(([^)]+)\)', readme)
-for i in imgs:
+local = [i for i in imgs if not i.startswith('http')]
+for i in local:
     if not re.search(r'\?v=\d+$', i): problems.append(f'README image without a ?v= cache-bust: {i}')
     fp = os.path.join(OUT, i.split('?')[0].lstrip('./'))
     if not os.path.exists(fp): problems.append(f'README image missing on disk: {i}')
-if len(imgs) != 5: problems.append(f'README has {len(imgs)} images, expected 5')
-if 'contribution' in readme.lower(): problems.append('README mentions contribution section')
+if len(local) != 4: problems.append(f'README has {len(local)} static images, expected 4')
+for i in imgs:
+    if i.startswith('http') and not (i.startswith('https://raw.githubusercontent.com/') or i.startswith('https://img.shields.io/')):
+        problems.append(f'README image from an unexpected host: {i}')
 links = sorted(set(re.findall(r'\]\((https?://[^)]+)\)', readme)))
 print(f'{len(links)} unique http links in README')
 for l in links:
