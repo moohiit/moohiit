@@ -78,7 +78,16 @@ async function posts() {
     .map((a) => ({ title: a.title, url: a.url, date: month(a.published_at), reactions: a.positive_reactions_count || 0, comments: a.comments_count || 0 }));
 }
 
-async function checkSite(site) {
+// A sleeping Render site is not requested outside its awake window: the
+// request itself would wake it and spend its free hours (see config.js).
+function renderAwake(now) {
+  const { from, until } = cfg.renderAwakeUtc;
+  const minute = now.getUTCHours() * 60 + now.getUTCMinutes();
+  return minute >= from && minute < until;
+}
+
+async function checkSite(site, now) {
+  if (site.sleeps && !renderAwake(now)) return { ...site, up: null, asleep: true, code: 0, ms: 0 };
   const t0 = Date.now();
   try {
     const res = await fetch(site.url, { redirect: 'follow', headers: { 'User-Agent': UA }, signal: AbortSignal.timeout(90000) });
@@ -104,7 +113,7 @@ async function checkSite(site) {
     contributions().catch(() => null),
     latestCommits(active.slice(0, 8)),
     posts().catch((e) => { console.warn(String(e)); return null; }),
-    Promise.all((cfg.liveSites || []).map(checkSite)),
+    Promise.all((cfg.liveSites || []).map((site) => checkSite(site, now))),
   ]);
 
   const stats = {
@@ -132,6 +141,6 @@ async function checkSite(site) {
   fs.writeFileSync(path.join(OUT, 'live.svg'), liveCard(data));
 
   console.log(`stats: ${stats.publicRepos} repos, ${stats.stars} stars, ${stats.followers} followers, ${stats.contributions ?? 'n/a'} contributions`);
-  console.log(`sites: ${sites.map((s) => `${s.name} ${s.up ? 'up' : 'DOWN'} ${s.ms}ms`).join(', ')}`);
+  console.log(`sites: ${sites.map((s) => (s.asleep ? `${s.name} not checked (sleeping hours)` : `${s.name} ${s.up ? 'up' : 'DOWN'} ${s.ms}ms`)).join(', ')}`);
   console.log(`commits: ${commits.length}, posts: ${writing ? writing.length : 'unavailable'}`);
 })().catch((e) => { console.error(e); process.exit(1); });

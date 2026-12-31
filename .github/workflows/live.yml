@@ -9,6 +9,9 @@ name: Live profile cards
 on:
   schedule:
     - cron: "23 */3 * * *"
+    # 10:01 IST: the start of ShopEase's and SastaGram's awake hours. The site
+    # check wakes them and their keep-alive holds them until 19:00 IST.
+    - cron: "31 4 * * *"
   workflow_dispatch:
   push:
     branches: [main]

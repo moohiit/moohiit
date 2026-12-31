@@ -77,7 +77,13 @@ module.exports = {
     { name: 'ShopEase', repo: 'e-com-shop', desc: 'Multi-vendor MERN marketplace: storefront, seller and admin panels, Razorpay (test mode) and cash-on-delivery checkout, returns, reviews and buyer–seller chat. One-click shopper, seller and admin demos.', live: 'https://shopease.mohitpatel.org/', code: 'https://github.com/moohiit/e-com-shop', stack: 'React · Node.js · MongoDB · Razorpay' },
     { name: 'SastaGram', repo: 'sastagram', desc: 'Instagram-style social app: photo and video posts, stories, polls, private accounts and real-time one-to-one and group chat. One-click demo account.', live: 'https://sastagram.mohitpatel.org/', code: 'https://github.com/moohiit/sastagram', stack: 'MERN · Socket.io · Cloudinary' },
   ],
-  // Sites checked by the live workflow (status card). host: Render sites sleep when idle.
+  // Sites checked by the live workflow (status card). sleeps: a Render free
+  // site, checked only inside renderAwakeUtc. A check wakes a sleeping site
+  // for at least 15 minutes, and Render's 750 free hours a month are shared by
+  // every free site, so outside the window the card says "sleeping" instead.
+  // Same window as the sites' own keep-alive (backend/utils/keepAlive.js in
+  // e-com-shop and sastagram): 10:00-19:00 IST, in minutes after midnight UTC.
+  renderAwakeUtc: { from: 4 * 60 + 30, until: 13 * 60 + 30 },
   liveSites: [
     { name: 'Portfolio', url: 'https://mohitpatel.org' },
     { name: 'AI Playground', url: 'https://aiplayground.mohitpatel.org' },

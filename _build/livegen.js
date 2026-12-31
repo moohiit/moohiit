@@ -8,6 +8,7 @@ const GREEN = '#3ddc97';
 const clip = (s, n) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
 
 function statusText(site) {
+  if (site.asleep) return 'sleeping · free plan';
   if (!site.up) return site.code ? `down · HTTP ${site.code}` : 'not reachable';
   if (site.sleeps && site.ms >= 8000) return `online · woke in ${Math.round(site.ms / 1000)} s`;
   return site.ms >= 1000 ? `online · ${(site.ms / 1000).toFixed(1)} s` : `online · ${site.ms} ms`;
@@ -30,13 +31,14 @@ function liveCard(data) {
 
   const tiles = sites.map((s, i) => {
     const x = 40 + i * (tileW + gap);
-    const color = s.up ? GREEN : C.crimson;
+    // Not checked (a Render site outside its awake hours): grey, no ping.
+    const color = s.asleep ? C.muted : s.up ? GREEN : C.crimson;
     const host = s.url.replace(/^https?:\/\//, '').replace(/\/$/, '');
     return `<g class="${p}fade" style="animation-delay:${0.2 + i * 0.08}s">${card(x, top, tileW, tileH, p)}
   <circle cx="${x + 20}" cy="${top + 26}" r="4.5" fill="${color}"/>${s.up ? `<circle class="${p}ping" style="animation-delay:${i * 0.35}s" cx="${x + 20}" cy="${top + 26}" r="4.5" fill="${color}"/>` : ''}
   <text class="${p}d ${p}t" x="${x + 32}" y="${top + 31}" font-size="11.5">${esc(clip(s.name, 14))}</text>
   <text class="${p}m ${p}mu" x="${x + 16}" y="${top + 52}" font-size="9">${esc(clip(host, 25))}</text>
-  <text class="${p}m" x="${x + 16}" y="${top + 70}" font-size="10.5" fill="${s.up ? GREEN : C.crimson}">${esc(statusText(s))}</text></g>`;
+  <text class="${p}m" x="${x + 16}" y="${top + 70}" font-size="10.5" fill="${color}">${esc(statusText(s))}</text></g>`;
   }).join('\n');
 
   const rows = commits.length
@@ -57,7 +59,7 @@ function liveCard(data) {
 ${tiles}
 <g class="${p}fade" style="animation-delay:.6s"><text class="${p}m" x="40" y="${listTop}" font-size="10.5" fill="${C.muted}" letter-spacing="2">LATEST COMMITS · PUBLIC REPOS</text><line x1="40" y1="${listTop + 8}" x2="860" y2="${listTop + 8}" stroke="${C.line}"/></g>
 ${rows}
-<text class="${p}m" x="40" y="${H - 22}" font-size="9.5" fill="${C.muted}" opacity="0.75">Checked from GitHub Actions. ShopEase and SastaGram run on a free plan that sleeps when idle and wakes in about 30 s.</text>`;
+<text class="${p}m" x="40" y="${H - 22}" font-size="9.5" fill="${C.muted}" opacity="0.75">Checked from GitHub Actions. ShopEase and SastaGram (free plan) are awake 10:00–19:00 IST; at other times a visit wakes them in ~30 s.</text>`;
   return svgDoc(p, W, H, css, body, `${cfg.name}: live status of my sites and latest commits`);
 }
 
