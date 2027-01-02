@@ -1,0 +1,155 @@
+{
+  "checked": "2 Jan 2027, 11:42 UTC",
+  "checkedAt": "2027-01-02T11:42:25.711Z",
+  "stats": {
+    "live": true,
+    "checked": "2 Jan 2027, 11:42 UTC",
+    "publicRepos": 37,
+    "originalRepos": 33,
+    "stars": 16,
+    "followers": 11,
+    "memberSince": "Jul 2022",
+    "contributions": 6237,
+    "languages": [
+      [
+        "JavaScript",
+        18
+      ],
+      [
+        "TypeScript",
+        4
+      ],
+      [
+        "HTML",
+        3
+      ],
+      [
+        "Jupyter",
+        2
+      ]
+    ],
+    "repos": [
+      {
+        "name": "ai-playground",
+        "lang": "TypeScript",
+        "pushed": "2 Jan 2027"
+      },
+      {
+        "name": "PrivateChat",
+        "lang": "TypeScript",
+        "pushed": "2 Jan 2027"
+      },
+      {
+        "name": "sastagram",
+        "lang": "JavaScript",
+        "pushed": "31 Dec 2026"
+      }
+    ]
+  },
+  "sites": [
+    {
+      "name": "Portfolio",
+      "url": "https://mohitpatel.org",
+      "up": true,
+      "code": 200,
+      "ms": 614
+    },
+    {
+      "name": "AI Playground",
+      "url": "https://aiplayground.mohitpatel.org",
+      "up": true,
+      "code": 200,
+      "ms": 236
+    },
+    {
+      "name": "PrivateChat",
+      "url": "https://chat.mohitpatel.org",
+      "up": true,
+      "code": 200,
+      "ms": 1687
+    },
+    {
+      "name": "ShopEase",
+      "url": "https://shopease.mohitpatel.org",
+      "sleeps": true,
+      "up": true,
+      "code": 200,
+      "ms": 225
+    },
+    {
+      "name": "SastaGram",
+      "url": "https://sastagram.mohitpatel.org",
+      "sleeps": true,
+      "up": true,
+      "code": 200,
+      "ms": 245
+    }
+  ],
+  "commits": [
+    {
+      "repo": "ai-playground",
+      "message": "fix(auth): email code check no longer signs in verified accounts without the code",
+      "at": "2027-01-02T10:32:40Z",
+      "url": "https://github.com/moohiit/ai-playground/commit/5f09b38b55f21537d45df8682d561253138cd9fb",
+      "date": "2 Jan 2027"
+    },
+    {
+      "repo": "ai-playground",
+      "message": "feat(site): Vercel Web Analytics, with private URL parts removed",
+      "at": "2027-01-01T07:12:48Z",
+      "url": "https://github.com/moohiit/ai-playground/commit/cb5ee6ee09a0be66f36f896dbd3c9dd66558ca80",
+      "date": "1 Jan 2027"
+    },
+    {
+      "repo": "PrivateChat",
+      "message": "feat(profile): profile pictures on Cloudinary",
+      "at": "2027-01-01T06:55:06Z",
+      "url": "https://github.com/moohiit/PrivateChat/commit/a202b4bfb143dd39f4c8359ac17ad2d651eb171b",
+      "date": "1 Jan 2027"
+    },
+    {
+      "repo": "ai-playground",
+      "message": "fix(cron): wake the Render sites inside their new 10:00-19:00 IST hours",
+      "at": "2026-12-31T11:11:05Z",
+      "url": "https://github.com/moohiit/ai-playground/commit/fc21401228fea5fd0eadfede542d5560696715ea",
+      "date": "31 Dec 2026"
+    },
+    {
+      "repo": "sastagram",
+      "message": "fix(ops): keep-alive only from 10:00 to 19:00 IST, inside Render's free hours",
+      "at": "2026-12-31T11:11:05Z",
+      "url": "https://github.com/moohiit/sastagram/commit/fa2b86b6cda5403078a037eed8a4c70b6138f057",
+      "date": "31 Dec 2026"
+    },
+    {
+      "repo": "e-com-shop",
+      "message": "fix(ops): keep-alive only from 10:00 to 19:00 IST, inside Render's free hours",
+      "at": "2026-12-31T11:11:05Z",
+      "url": "https://github.com/moohiit/e-com-shop/commit/834dda0808a3b3a7204dc8e14d4676e4a58b2962",
+      "date": "31 Dec 2026"
+    }
+  ],
+  "writing": [
+    {
+      "title": "Live status checks on a static site, with no backend",
+      "url": "https://dev.to/moohiit/live-status-checks-on-a-static-site-with-no-backend-3hhe",
+      "date": "Dec 2026",
+      "reactions": 3,
+      "comments": 1
+    },
+    {
+      "title": "Shipping GenAI features on Gemini's free tier: what broke and how I fixed it",
+      "url": "https://dev.to/moohiit/shipping-genai-features-on-geminis-free-tier-what-broke-and-how-i-fixed-it-4ppb",
+      "date": "Nov 2026",
+      "reactions": 1,
+      "comments": 0
+    },
+    {
+      "title": "Signed requests, idempotent imports and webhooks that survive downtime",
+      "url": "https://dev.to/moohiit/signed-requests-idempotent-imports-and-webhooks-that-survive-downtime-31jd",
+      "date": "Nov 2026",
+      "reactions": 4,
+      "comments": 4
+    }
+  ]
+}
